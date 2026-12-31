@@ -1,7 +1,7 @@
 {
   "name": "RumahKita - Keluarga Hana & Ruyat",
   "short_name": "RumahKita",
-  "description": "Aplikasi manajemen keuangan, tagihan, agenda harian, dan jurnal keluarga Hana & Ruyat.",
+  "description": "Aplikasi manajemen keuangan, konfirmasi 2 pihak, mutasi bulanan, piutang, tagihan, obrolan ala WA, dan agenda keluarga Hana & Ruyat.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
