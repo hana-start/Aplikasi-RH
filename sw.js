@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rumahkita-v2';
+const CACHE_NAME = 'rumahkita-v3';
 const ASSETS = [
   './',
   './index.html',

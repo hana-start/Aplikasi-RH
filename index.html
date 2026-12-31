@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>RumahKita - Hana & Ruyat</title>
-  <meta name="description" content="Aplikasi manajemen keluarga, keuangan, tagihan, dan agenda harian Hana & Ruyat." />
+  <meta name="description" content="Aplikasi manajemen keluarga, keuangan, piutang, tagihan, dan agenda harian Hana & Ruyat." />
   <meta name="theme-color" content="#1B4332" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -32,6 +32,8 @@
       --warn-bg: #FEF5E7;
       --ok: #2D6A4F;
       --ok-bg: #E8F5E9;
+      --blue: #2B5B84;
+      --blue-bg: #EAF2F8;
       --radius: 18px;
       --shadow: 0 4px 16px rgba(27, 67, 50, 0.06);
     }
@@ -48,78 +50,50 @@
     }
 
     .app-shell {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      background: var(--bg);
-      position: relative;
-      padding-bottom: 92px;
+      width: 100%; max-width: 480px; min-height: 100vh;
+      background: var(--bg); position: relative; padding-bottom: 92px;
       box-shadow: 0 0 32px rgba(0,0,0,0.08);
     }
 
-    /* Header */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(250, 247, 240, 0.94);
-      backdrop-filter: blur(10px);
-      padding: 14px 18px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(229, 224, 213, 0.6);
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 247, 240, 0.94); backdrop-filter: blur(10px);
+      padding: 14px 18px 10px; display: flex; align-items: center;
+      justify-content: space-between; border-bottom: 1px solid rgba(229, 224, 213, 0.6);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-logo {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: var(--primary); display: grid; place-items: center;
-      color: var(--gold); font-weight: 800; font-size: 16px; flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 12px; background: var(--primary);
+      display: grid; place-items: center; color: var(--gold); font-weight: 800; font-size: 16px; flex-shrink: 0;
     }
     .brand h1 { font-size: 16px; margin: 0; line-height: 1.15; color: var(--primary); }
     .brand p { font-size: 11px; margin: 0; color: var(--muted); }
     .top-actions { display: flex; gap: 6px; }
     .icon-btn {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); display: grid; place-items: center;
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); display: grid; place-items: center;
       cursor: pointer; font-size: 15px;
     }
     .icon-btn:active { transform: scale(0.94); }
     .spin { animation: spin 0.9s linear infinite; }
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-    /* Sync status pill */
     .sync-bar {
-      display: none;
-      margin: 8px 16px 0;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      text-align: center;
+      display: none; margin: 8px 16px 0; padding: 7px 12px;
+      border-radius: 10px; font-size: 12px; font-weight: 600; text-align: center;
     }
     .sync-bar.info { display: block; background: var(--sage); color: var(--primary); }
     .sync-bar.ok { display: block; background: var(--ok-bg); color: var(--ok); }
     .sync-bar.err { display: block; background: var(--danger-bg); color: var(--danger); }
 
-    /* Install Banner */
     #installBanner {
-      display: none;
-      margin: 12px 16px 0;
-      padding: 12px 14px;
-      background: var(--primary);
-      color: #fff;
-      border-radius: 14px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
+      display: none; margin: 12px 16px 0; padding: 12px 14px;
+      background: var(--primary); color: #fff; border-radius: 14px;
+      align-items: center; justify-content: space-between; gap: 10px; font-size: 13px;
     }
     #installBanner button {
-      background: var(--gold); color: #1F2421; border: none;
-      border-radius: 10px; padding: 7px 12px; font-weight: 700;
-      font-size: 12px; cursor: pointer; white-space: nowrap;
+      background: var(--gold); color: #1F2421; border: none; border-radius: 10px;
+      padding: 7px 12px; font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap;
     }
 
     main { padding: 14px 16px; }
@@ -128,22 +102,31 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
-      background: var(--surface); border-radius: var(--radius);
-      padding: 16px; border: 1px solid var(--border);
-      box-shadow: var(--shadow); margin-bottom: 14px;
+      background: var(--surface); border-radius: var(--radius); padding: 16px;
+      border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 14px;
     }
     .card-dark { background: var(--primary); color: #fff; border: none; }
     .card-sage { background: var(--sage); color: var(--sage-text); border: 1px solid #D3E2D6; }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .card-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid #C9DFEE; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
     .card-title { font-size: 14px; font-weight: 700; margin: 0; }
-    .big-num { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin: 6px 0 4px; }
+    .big-num { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin: 6px 0 4px; }
     .muted { color: var(--muted); font-size: 12px; }
     .card-dark .muted { color: rgba(255,255,255,0.78); }
+
+    .stats-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .stat-mini {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; box-shadow: var(--shadow);
+    }
+    .stat-mini .label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .stat-mini .val { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+    .stat-mini .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
     .feat-tile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; cursor: pointer; padding: 6px 2px; border-radius: 14px; }
     .feat-tile:active { background: rgba(0,0,0,0.04); }
-    .feat-icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 22px; color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+    .feat-icon { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; font-size: 22px; color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
     .feat-label { font-size: 11px; font-weight: 600; color: var(--text); line-height: 1.2; }
 
     .pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
@@ -155,9 +138,15 @@
     }
     .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
+    .filter-select {
+      width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 13px; font-weight: 600; color: var(--text);
+      margin-bottom: 10px; font-family: inherit;
+    }
+
     .list-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); }
     .list-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .list-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .list-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .list-title { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
     .list-sub { font-size: 12px; color: var(--muted); margin: 0; }
     .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
@@ -165,6 +154,7 @@
     .badge-warn { background: var(--warn-bg); color: var(--warn); }
     .badge-ok { background: var(--ok-bg); color: var(--ok); }
     .badge-gold { background: var(--gold-soft); color: #8A650F; }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
 
     .btn {
       border: none; border-radius: 12px; padding: 9px 14px; font-size: 13px; font-weight: 700;
@@ -173,6 +163,7 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-gold { background: var(--gold); color: #1F2421; }
     .btn-soft { background: var(--surface-soft); color: var(--text); }
+    .btn-blue { background: var(--blue-bg); color: var(--blue); }
     .btn-block { width: 100%; }
     .btn-sm { padding: 5px 10px; font-size: 11px; border-radius: 8px; }
 
@@ -187,8 +178,7 @@
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
       width: 100%; max-width: 480px; background: rgba(255,255,255,0.96);
       backdrop-filter: blur(10px); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 8px 4px 12px; z-index: 40;
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px 12px; z-index: 40;
     }
     .nav-item {
       border: none; background: none; display: flex; flex-direction: column;
@@ -200,11 +190,9 @@
 
     .fab {
       position: fixed; bottom: 78px; right: max(18px, calc(50% - 222px));
-      width: 54px; height: 54px; border-radius: 18px;
-      background: var(--gold); color: #1F2421; border: none;
-      box-shadow: 0 8px 20px rgba(212, 163, 56, 0.4);
-      font-size: 26px; font-weight: 700; cursor: pointer; z-index: 45;
-      display: grid; place-items: center;
+      width: 54px; height: 54px; border-radius: 18px; background: var(--gold);
+      color: #1F2421; border: none; box-shadow: 0 8px 20px rgba(212, 163, 56, 0.4);
+      font-size: 26px; font-weight: 700; cursor: pointer; z-index: 45; display: grid; place-items: center;
     }
     .fab:active { transform: scale(0.93); }
 
@@ -241,6 +229,7 @@
       background: var(--sage); border: 1px solid #C8DACB;
       border-radius: 14px; padding: 12px; margin-bottom: 14px;
     }
+    .piutang-actions { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -278,10 +267,27 @@
           <button class="btn btn-primary btn-sm" onclick="switchTab('keuangan')">Lihat →</button>
         </div>
 
+        <div class="stats-2">
+          <div class="stat-mini" onclick="switchTab('tagihan')" style="cursor:pointer;">
+            <div class="label">✅ Tagihan Sudah Dibayar</div>
+            <div class="val money-val" id="homePaidBills" style="color:var(--ok);">Rp 0</div>
+            <div class="sub" id="homePaidBillsCount">0 tagihan lunas</div>
+          </div>
+          <div class="stat-mini" onclick="switchTab('piutang')" style="cursor:pointer;">
+            <div class="label">🤝 Sisa Piutang (Belum Lunas)</div>
+            <div class="val money-val" id="homeReceivableRemain" style="color:var(--blue);">Rp 0</div>
+            <div class="sub" id="homeReceivablePaid">Sudah dibayar: Rp 0</div>
+          </div>
+        </div>
+
         <div class="feature-grid">
           <div class="feat-tile" onclick="switchTab('keuangan')">
             <div class="feat-icon" style="background:#C99A2E;">💰</div>
             <div class="feat-label">Keuangan</div>
+          </div>
+          <div class="feat-tile" onclick="switchTab('piutang')">
+            <div class="feat-icon" style="background:#2B5B84;">🤝</div>
+            <div class="feat-label">Piutang</div>
           </div>
           <div class="feat-tile" onclick="switchTab('tagihan')">
             <div class="feat-icon" style="background:#4A8288;">🧾</div>
@@ -297,7 +303,7 @@
           </div>
           <div class="feat-tile" onclick="switchTab('convo')">
             <div class="feat-icon" style="background:#9B5C6E;">❤️</div>
-            <div class="feat-label">Obrolan Berdua</div>
+            <div class="feat-label">Obrolan</div>
           </div>
           <div class="feat-tile" onclick="switchTab('jurnal')">
             <div class="feat-icon" style="background:#7A5980;">📖</div>
@@ -306,10 +312,6 @@
           <div class="feat-tile" onclick="switchTab('laporan')">
             <div class="feat-icon" style="background:#5E709B;">📈</div>
             <div class="feat-label">Laporan</div>
-          </div>
-          <div class="feat-tile" onclick="openModal('settingsModal')">
-            <div class="feat-icon" style="background:#4A8762;">☁️</div>
-            <div class="feat-label">Sync Sheets</div>
           </div>
         </div>
 
@@ -332,12 +334,10 @@
 
       <!-- KEUANGAN -->
       <section id="page-keuangan" class="page">
-        <div class="pills" id="walletFilter">
-          <button class="pill active" data-wallet="Semua">Semua Wallet</button>
-          <button class="pill" data-wallet="Tunai">Tunai</button>
-          <button class="pill" data-wallet="BCA">BCA</button>
-          <button class="pill" data-wallet="E-Wallet">E-Wallet</button>
-        </div>
+        <select id="walletFilterSelect" class="filter-select" onchange="onWalletFilterChange(this.value)">
+          <option value="Semua">🏦 Semua Bank / Wallet / Tunai</option>
+        </select>
+
         <div class="pills" id="posFilter">
           <button class="pill active" data-pos="Semua">Semua Pos</button>
           <button class="pill" data-pos="Keluarga">Keluarga</button>
@@ -347,17 +347,17 @@
 
         <div class="card card-dark">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="muted">Kekayaan Bersih Keluarga</span>
-            <span class="badge badge-gold">Harta - Utang</span>
+            <span class="muted">Kekayaan Bersih + Sisa Piutang</span>
+            <span class="badge badge-gold">Harta + Piutang</span>
           </div>
           <div class="big-num money-val" id="netWorthVal">Rp 0</div>
-          <div class="muted money-val" id="netWorthSub">Pemasukan Rp 0 • Pengeluaran Rp 0</div>
+          <div class="muted money-val" id="netWorthSub">Saldo Kas Rp 0 • Sisa Piutang Rp 0</div>
         </div>
 
         <div class="card card-sage">
           <div class="muted" style="color:#3A5A40;">Saldo Aktif (Filter Saat Ini)</div>
           <div class="big-num money-val" id="filteredBalance">Rp 0</div>
-          <div class="muted" style="color:#3A5A40;">Akumulasi otomatis tanpa reset bulanan</div>
+          <div class="muted money-val" id="filteredSub" style="color:#3A5A40;">Akumulasi otomatis tanpa reset bulanan</div>
         </div>
 
         <div class="card">
@@ -369,8 +369,55 @@
         </div>
       </section>
 
+      <!-- PIUTANG -->
+      <section id="page-piutang" class="page">
+        <div class="card card-blue">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;font-weight:700;">Total Piutang (Uang Kita di Orang)</span>
+            <span class="badge badge-gold" id="recTotalCount">0 orang</span>
+          </div>
+          <div class="big-num money-val" id="recTotalAmount">Rp 0</div>
+          <div style="font-size:12px;" class="money-val" id="recSummaryLine">Sudah dibayar: Rp 0 • Sisa: Rp 0</div>
+        </div>
+
+        <div class="stats-2">
+          <div class="stat-mini">
+            <div class="label">Sudah Dibayar (Diterima)</div>
+            <div class="val money-val" id="recPaidTotal" style="color:var(--ok);">Rp 0</div>
+          </div>
+          <div class="stat-mini">
+            <div class="label">Belum Lunas (Sisa)</div>
+            <div class="val money-val" id="recRemainTotal" style="color:var(--danger);">Rp 0</div>
+          </div>
+        </div>
+
+        <div class="pills" id="recFilter">
+          <button class="pill active" data-rstatus="all">Semua</button>
+          <button class="pill" data-rstatus="unpaid">Belum Lunas</button>
+          <button class="pill" data-rstatus="paid">Lunas</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🤝 Daftar Piutang</h3>
+            <button class="btn btn-primary btn-sm" onclick="openModal('recModal')">+ Piutang</button>
+          </div>
+          <div id="recList"></div>
+        </div>
+      </section>
+
       <!-- TAGIHAN -->
       <section id="page-tagihan" class="page">
+        <div class="stats-2">
+          <div class="stat-mini">
+            <div class="label">✅ Sudah Dibayar</div>
+            <div class="val money-val" id="billPaidTotal" style="color:var(--ok);">Rp 0</div>
+          </div>
+          <div class="stat-mini">
+            <div class="label">⏳ Belum Dibayar</div>
+            <div class="val money-val" id="billUnpaidTotal" style="color:var(--warn);">Rp 0</div>
+          </div>
+        </div>
         <div class="pills" id="billFilter">
           <button class="pill active" data-status="all">Semua</button>
           <button class="pill" data-status="unpaid">Belum Lunas</button>
@@ -444,8 +491,31 @@
           <div class="muted" id="repRatio" style="margin-top:6px;"></div>
         </div>
         <div class="card">
-          <h3 class="card-title" style="margin-bottom:10px;">Total Tagihan Belum Lunas</h3>
-          <div class="big-num money-val" id="repUnpaid" style="font-size:22px;color:var(--warn);">Rp 0</div>
+          <h3 class="card-title" style="margin-bottom:10px;">Rekap Tagihan & Piutang</h3>
+          <div class="list-item">
+            <span class="muted">Tagihan Sudah Dibayar (Lunas)</span>
+            <strong class="money-val" id="repBillPaid" style="color:var(--ok);">Rp 0</strong>
+          </div>
+          <div class="list-item">
+            <span class="muted">Tagihan Belum Dibayar</span>
+            <strong class="money-val" id="repUnpaid" style="color:var(--warn);">Rp 0</strong>
+          </div>
+          <div class="list-item">
+            <span class="muted">Total Piutang Keseluruhan</span>
+            <strong class="money-val" id="repRecAll">Rp 0</strong>
+          </div>
+          <div class="list-item">
+            <span class="muted">Piutang Sudah Dibayar (Diterima)</span>
+            <strong class="money-val" id="repRecPaid" style="color:var(--ok);">Rp 0</strong>
+          </div>
+          <div class="list-item">
+            <span class="muted">Sisa Piutang Belum Lunas</span>
+            <strong class="money-val" id="repRecRemain" style="color:var(--blue);">Rp 0</strong>
+          </div>
+          <div class="list-item" style="border-top:2px solid var(--border);margin-top:6px;padding-top:12px;">
+            <span style="font-weight:700;font-size:13px;">Total Dibayar (Tagihan + Piutang)</span>
+            <strong class="money-val" id="repCombinedPaid" style="color:var(--primary);font-size:15px;">Rp 0</strong>
+          </div>
         </div>
       </section>
     </main>
@@ -459,14 +529,14 @@
       <button class="nav-item" data-tab="keuangan" onclick="switchTab('keuangan')">
         <span class="ico">💰</span><span>Keuangan</span>
       </button>
+      <button class="nav-item" data-tab="piutang" onclick="switchTab('piutang')">
+        <span class="ico">🤝</span><span>Piutang</span>
+      </button>
       <button class="nav-item" data-tab="tagihan" onclick="switchTab('tagihan')">
         <span class="ico">🧾</span><span>Tagihan</span>
       </button>
       <button class="nav-item" data-tab="kalender" onclick="switchTab('kalender')">
         <span class="ico">📅</span><span>Agenda</span>
-      </button>
-      <button class="nav-item" data-tab="convo" onclick="switchTab('convo')">
-        <span class="ico">❤️</span><span>Berdua</span>
       </button>
     </nav>
   </div>
@@ -477,6 +547,7 @@
       <h3 style="margin-top:0;">Tambah Cepat</h3>
       <div style="display:grid;gap:10px;">
         <button class="btn btn-primary" onclick="closeModal('quickModal');openTxModal()">💰 Catat Pemasukan / Pengeluaran</button>
+        <button class="btn btn-blue" onclick="closeModal('quickModal');openModal('recModal')">🤝 Tambah Data Piutang</button>
         <button class="btn btn-soft" onclick="closeModal('quickModal');openModal('billModal')">🧾 Tambah Tagihan Baru</button>
         <button class="btn btn-soft" onclick="closeModal('quickModal');openModal('agendaModal')">📅 Tambah Agenda Harian</button>
         <button class="btn btn-soft" onclick="closeModal('quickModal');openModal('maintModal')">🔧 Tambah Jadwal Maintenance</button>
@@ -498,8 +569,8 @@
         </div>
         <div class="field"><label>Keterangan</label><input type="text" id="txTitle" required placeholder="Contoh: Gaji bulanan / Belanja dapur" /></div>
         <div class="row-2">
-          <div class="field"><label>Wallet</label>
-            <select id="txWallet"><option>BCA</option><option>Tunai</option><option>E-Wallet</option></select>
+          <div class="field"><label>Bank / Wallet</label>
+            <select id="txWallet"></select>
           </div>
           <div class="field"><label>Pos</label>
             <select id="txPos"><option>Keluarga</option><option>Pribadi Hana</option><option>Pribadi Ruyat</option></select>
@@ -507,6 +578,41 @@
         </div>
         <div class="field"><label>Tanggal</label><input type="date" id="txDate" required /></div>
         <button class="btn btn-primary btn-block" type="submit">Simpan Transaksi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PIUTANG MODAL -->
+  <div class="modal-backdrop" id="recModal" onclick="bgClose(event, 'recModal')">
+    <div class="modal-sheet">
+      <h3 style="margin-top:0;">Tambah Data Piutang</h3>
+      <form onsubmit="saveRec(event)">
+        <div class="field"><label>Nama Peminjam / Pihak</label><input type="text" id="recName" required placeholder="Contoh: Budi / Teman kantor" /></div>
+        <div class="field"><label>Keterangan</label><input type="text" id="recDesc" placeholder="Contoh: Pinjam buat bayar servis / Talangan" /></div>
+        <div class="row-2">
+          <div class="field"><label>Total Piutang (Rp)</label><input type="number" id="recAmount" required min="1" placeholder="500000" /></div>
+          <div class="field"><label>Sudah Dibayar (Rp)</label><input type="number" id="recPaidAmount" min="0" value="0" /></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Jatuh Tempo (Opsional)</label><input type="date" id="recDue" /></div>
+          <div class="field"><label>Milik Pos</label>
+            <select id="recOwner"><option>Keluarga</option><option>Pribadi Hana</option><option>Pribadi Ruyat</option></select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Simpan Piutang</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CICIL PIUTANG MODAL -->
+  <div class="modal-backdrop" id="payRecModal" onclick="bgClose(event, 'payRecModal')">
+    <div class="modal-sheet">
+      <h3 style="margin-top:0;">Catat Pembayaran Piutang</h3>
+      <p class="muted" id="payRecInfo" style="margin-top:0;"></p>
+      <form onsubmit="submitPayRec(event)">
+        <input type="hidden" id="payRecId" />
+        <div class="field"><label>Nominal Dibayar (Rp)</label><input type="number" id="payRecAmount" required min="1" /></div>
+        <button class="btn btn-primary btn-block" type="submit">Simpan Pembayaran</button>
       </form>
     </div>
   </div>
@@ -584,7 +690,7 @@
           <button class="btn btn-gold btn-sm" onclick="pushToSheets(true)">⬆️ Kirim Data HP ke Sheets</button>
         </div>
         <div class="muted" style="margin-top:8px;color:#3A5A40;">
-          Setelah URL disimpan, setiap perubahan di aplikasi otomatis dikirim ke Google Sheets. Saat HP pasangan dibuka (atau tekan 🔄), data terbaru langsung ditarik.
+          Setelah URL disimpan, setiap perubahan (termasuk Piutang) otomatis dikirim ke Google Sheets. Saat HP pasangan dibuka (atau tekan 🔄), data terbaru langsung ditarik.
         </div>
       </div>
 
@@ -604,11 +710,61 @@
   <script>
     const KEY = 'rumahkita_hana_ruyat_v1';
     const URL_KEY = 'rumahkita_sheets_url_v1';
-    // Opsional: bisa isi langsung URL Apps Script di sini biar Ruyat tidak perlu paste manual:
     const DEFAULT_SHEETS_URL = '';
+
+    const BANK_GROUPS = [
+      {
+        label: 'Tunai',
+        items: ['Tunai']
+      },
+      {
+        label: 'Bank BUMN & Nasional',
+        items: [
+          'BCA', 'BRI', 'BNI', 'Mandiri', 'BSI', 'BTN',
+          'CIMB Niaga', 'Permata', 'Danamon', 'OCBC',
+          'Panin', 'Maybank', 'Mega', 'Muamalat',
+          'Sinarmas', 'BTPN', 'BPD / Bank Daerah', 'Bank Lainnya'
+        ]
+      },
+      {
+        label: 'Bank Digital',
+        items: ['SeaBank', 'Jago', 'Blu by BCA', 'Jenius', 'Bank Neo (BNC)', 'Allo Bank', 'Superbank', 'Krom']
+      },
+      {
+        label: 'E-Wallet',
+        items: ['GoPay', 'OVO', 'DANA', 'ShopeePay', 'LinkAja', 'QRIS / E-Wallet']
+      }
+    ];
+
+    function populateBankSelects() {
+      const txSel = document.getElementById('txWallet');
+      txSel.innerHTML = BANK_GROUPS.map(g =>
+        `<optgroup label="${g.label}">${g.items.map(b => `<option value="${b}">${b}</option>`).join('')}</optgroup>`
+      ).join('');
+
+      const filterSel = document.getElementById('walletFilterSelect');
+      filterSel.innerHTML = `<option value="Semua">🏦 Semua Bank / Wallet / Tunai</option>` +
+        BANK_GROUPS.map(g =>
+          `<optgroup label="${g.label}">${g.items.map(b => `<option value="${b}">${b}</option>`).join('')}</optgroup>`
+        ).join('');
+    }
 
     const todayStr = () => new Date().toISOString().slice(0, 10);
     const fmt = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+    function normalizeDate(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+      return s;
+    }
 
     const CONVO_CARDS = [
       "Hal kecil apa minggu ini yang paling bikin kamu merasa dihargai?",
@@ -628,35 +784,39 @@
       return {
         txs: [
           { id: 1, type: 'in', title: 'Pemasukan Bersama', amount: 8500000, wallet: 'BCA', pos: 'Keluarga', date: d },
-          { id: 2, type: 'out', title: 'Belanja Bulanan', amount: 1200000, wallet: 'E-Wallet', pos: 'Keluarga', date: d },
-          { id: 3, type: 'in', title: 'Tabungan Pribadi Hana', amount: 1500000, wallet: 'BCA', pos: 'Pribadi Hana', date: d },
+          { id: 2, type: 'out', title: 'Belanja Bulanan', amount: 1200000, wallet: 'ShopeePay', pos: 'Keluarga', date: d },
+          { id: 3, type: 'in', title: 'Tabungan Pribadi Hana', amount: 1500000, wallet: 'Mandiri', pos: 'Pribadi Hana', date: d },
           { id: 4, type: 'in', title: 'Tabungan Pribadi Ruyat', amount: 1500000, wallet: 'Tunai', pos: 'Pribadi Ruyat', date: d }
         ],
         bills: [
           { id: 1, title: 'Listrik PLN', amount: 350000, due: plusDays(3), cat: 'Rumah', paid: false },
           { id: 2, title: 'WiFi Rumah', amount: 280000, due: plusDays(10), cat: 'Internet', paid: false },
-          { id: 3, title: 'Kebutuhan Kucing', amount: 185000, due: plusDays(-1), cat: 'Hewan Peliharaan', paid: false }
+          { id: 3, title: 'Iuran RT dan Sampah', amount: 60000, due: plusDays(-1), cat: 'Rumah', paid: true }
+        ],
+        receivables: [
+          { id: 1, name: 'Contoh Teman', desc: 'Talangan makan bareng', amount: 300000, paidAmount: 100000, due: plusDays(7), owner: 'Keluarga', paid: false }
         ],
         agendas: [
-          { id: 1, title: 'Cek checklist persiapan nikah', date: d, time: '19:30', owner: 'Berdua', done: false },
-          { id: 2, title: 'Belanja bahan masakan mingguan', date: d, time: '10:00', owner: 'Hana', done: true }
+          { id: 1, title: 'Cek checklist persiapan nikah', date: d, time: '19:30', owner: 'Berdua', done: false }
         ],
         maints: [
-          { id: 1, title: 'Cuci AC Kamar', date: plusDays(20), note: 'Rutin 3 bulan sekali' },
-          { id: 2, title: 'Ganti Oli Motor', date: plusDays(12), note: 'Cek juga tekanan ban' }
+          { id: 1, title: 'Cuci AC Kamar', date: plusDays(20), note: 'Rutin 3 bulan sekali' }
         ],
         journals: [
-          { id: 1, title: 'Mulai Pakai RumahKita', date: d, body: 'Aplikasi ini kita pakai bareng buat ngatur tagihan, keuangan, dan agenda harian supaya makin rapi.' }
+          { id: 1, title: 'Mulai Pakai RumahKita v3', date: d, body: 'Sudah ada fitur Piutang, rekap total yang sudah dibayar, dan pilihan semua bank.' }
         ]
       };
     }
 
-    let state = JSON.parse(localStorage.getItem(KEY) || 'null') || defaultData();
+    let rawState = JSON.parse(localStorage.getItem(KEY) || 'null') || defaultData();
+    if (!Array.isArray(rawState.receivables)) rawState.receivables = [];
+    let state = rawState;
     let sheetsUrl = (localStorage.getItem(URL_KEY) || DEFAULT_SHEETS_URL || '').trim();
     let privacy = false;
     let curWallet = 'Semua';
     let curPos = 'Semua';
     let curBillStatus = 'all';
+    let curRecStatus = 'all';
     let curAgendaFilter = 'today';
 
     function showSyncBar(msg, kind = 'info', autoHide = true) {
@@ -670,8 +830,7 @@
     }
 
     function updateSyncSubtitle() {
-      const sub = document.getElementById('syncSubtitle');
-      sub.textContent = sheetsUrl ? 'Hana & Ruyat • Tersambung Sheets' : 'Keluarga Hana & Ruyat';
+      document.getElementById('syncSubtitle').textContent = sheetsUrl ? 'Hana & Ruyat • Tersambung Sheets' : 'Keluarga Hana & Ruyat';
     }
 
     function saveSheetsUrl() {
@@ -701,17 +860,24 @@
         const data = await res.json();
         if (data && data.ok) {
           state = {
-            txs: data.txs || [],
-            bills: data.bills || [],
-            agendas: data.agendas || [],
-            maints: data.maints || [],
-            journals: data.journals || []
+            txs: (data.txs || []).map(x => ({ ...x, date: normalizeDate(x.date) })),
+            bills: (data.bills || []).map(x => ({ ...x, due: normalizeDate(x.due) })),
+            receivables: (data.receivables || []).map(x => ({
+              ...x,
+              amount: Number(x.amount) || 0,
+              paidAmount: Number(x.paidAmount) || (x.paid ? (Number(x.amount) || 0) : 0),
+              due: normalizeDate(x.due),
+              paid: x.paid === true || String(x.paid).toLowerCase() === 'true'
+            })),
+            agendas: (data.agendas || []).map(x => ({ ...x, date: normalizeDate(x.date) })),
+            maints: (data.maints || []).map(x => ({ ...x, date: normalizeDate(x.date) })),
+            journals: (data.journals || []).map(x => ({ ...x, date: normalizeDate(x.date) }))
           };
           localStorage.setItem(KEY, JSON.stringify(state));
           renderAll();
           if (showMsg) showSyncBar('Data berhasil disinkronkan dari Google Sheets!', 'ok');
-        } else {
-          if (showMsg) showSyncBar('Gagal membaca data Sheets.', 'err');
+        } else if (showMsg) {
+          showSyncBar('Gagal membaca data Sheets.', 'err');
         }
       } catch (err) {
         if (showMsg) showSyncBar('Tidak bisa terhubung ke Sheets. Cek koneksi / URL.', 'err');
@@ -778,12 +944,11 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function bgClose(e, id) { if (e.target.id === id) closeModal(id); }
 
-    document.querySelectorAll('#walletFilter .pill').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('#walletFilter .pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active'); curWallet = btn.dataset.wallet; renderFinance();
-      };
-    });
+    function onWalletFilterChange(val) {
+      curWallet = val;
+      renderFinance();
+    }
+
     document.querySelectorAll('#posFilter .pill').forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll('#posFilter .pill').forEach(b => b.classList.remove('active'));
@@ -794,6 +959,12 @@
       btn.onclick = () => {
         document.querySelectorAll('#billFilter .pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active'); curBillStatus = btn.dataset.status; renderBills();
+      };
+    });
+    document.querySelectorAll('#recFilter .pill').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#recFilter .pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); curRecStatus = btn.dataset.rstatus; renderReceivables();
       };
     });
     document.querySelectorAll('#agendaFilter .pill').forEach(btn => {
@@ -817,6 +988,60 @@
       e.target.reset(); closeModal('txModal'); save();
     }
     function delTx(id) { state.txs = state.txs.filter(x => x.id !== id); save(); }
+
+    function saveRec(e) {
+      e.preventDefault();
+      const amount = Number(document.getElementById('recAmount').value) || 0;
+      const paidAmount = Math.min(amount, Number(document.getElementById('recPaidAmount').value) || 0);
+      state.receivables.unshift({
+        id: Date.now(),
+        name: document.getElementById('recName').value.trim(),
+        desc: document.getElementById('recDesc').value.trim(),
+        amount,
+        paidAmount,
+        due: document.getElementById('recDue').value || '',
+        owner: document.getElementById('recOwner').value,
+        paid: paidAmount >= amount && amount > 0
+      });
+      e.target.reset(); closeModal('recModal'); save();
+    }
+
+    function openPayRec(id) {
+      const r = state.receivables.find(x => x.id === id);
+      if (!r) return;
+      const remain = Math.max(0, (Number(r.amount) || 0) - (Number(r.paidAmount) || 0));
+      document.getElementById('payRecId').value = id;
+      document.getElementById('payRecInfo').textContent = `${r.name} • Sisa piutang: ${fmt(remain)}`;
+      document.getElementById('payRecAmount').value = remain;
+      document.getElementById('payRecAmount').max = remain;
+      openModal('payRecModal');
+    }
+
+    function submitPayRec(e) {
+      e.preventDefault();
+      const id = Number(document.getElementById('payRecId').value);
+      const add = Number(document.getElementById('payRecAmount').value) || 0;
+      const r = state.receivables.find(x => x.id === id);
+      if (r && add > 0) {
+        r.paidAmount = Math.min(Number(r.amount) || 0, (Number(r.paidAmount) || 0) + add);
+        r.paid = r.paidAmount >= (Number(r.amount) || 0);
+      }
+      e.target.reset(); closeModal('payRecModal'); save();
+    }
+
+    function toggleRecPaid(id) {
+      const r = state.receivables.find(x => x.id === id);
+      if (!r) return;
+      if (r.paid) {
+        r.paid = false;
+        r.paidAmount = 0;
+      } else {
+        r.paid = true;
+        r.paidAmount = Number(r.amount) || 0;
+      }
+      save();
+    }
+    function delRec(id) { state.receivables = state.receivables.filter(x => x.id !== id); save(); }
 
     function saveBill(e) {
       e.preventDefault();
@@ -881,33 +1106,45 @@
 
     function billBadge(b) {
       if (b.paid) return `<span class="badge badge-ok">Lunas</span>`;
-      const diff = Math.ceil((new Date(b.due) - new Date(todayStr())) / 86400000);
+      const due = normalizeDate(b.due);
+      const diff = Math.ceil((new Date(due) - new Date(todayStr())) / 86400000);
+      if (isNaN(diff)) return `<span class="badge badge-gold">${due || '-'}</span>`;
       if (diff < 0) return `<span class="badge badge-danger">Terlewat ${Math.abs(diff)} hr</span>`;
       if (diff <= 7) return `<span class="badge badge-warn">${diff === 0 ? 'Hari ini' : diff + ' hr lagi'}</span>`;
-      return `<span class="badge badge-gold">${b.due}</span>`;
+      return `<span class="badge badge-gold">${due}</span>`;
+    }
+
+    function getReceivableTotals() {
+      const total = state.receivables.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const paid = state.receivables.reduce((s, r) => s + (r.paid ? (Number(r.amount) || 0) : Math.min(Number(r.amount) || 0, Number(r.paidAmount) || 0)), 0);
+      const remain = Math.max(0, total - paid);
+      return { total, paid, remain };
     }
 
     function renderFinance() {
-      const totalIn = state.txs.filter(t => t.type === 'in').reduce((s, t) => s + t.amount, 0);
-      const totalOut = state.txs.filter(t => t.type === 'out').reduce((s, t) => s + t.amount, 0);
-      const net = totalIn - totalOut;
-      document.getElementById('homeBalance').textContent = money(net);
-      document.getElementById('netWorthVal').textContent = money(net);
-      document.getElementById('netWorthSub').textContent = `Pemasukan ${money(totalIn)} • Pengeluaran ${money(totalOut)}`;
+      const totalIn = state.txs.filter(t => t.type === 'in').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const totalOut = state.txs.filter(t => t.type === 'out').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const netCash = totalIn - totalOut;
+      const rec = getReceivableTotals();
+
+      document.getElementById('homeBalance').textContent = money(netCash);
+      document.getElementById('netWorthVal').textContent = money(netCash + rec.remain);
+      document.getElementById('netWorthSub').textContent = `Saldo Kas ${money(netCash)} • Sisa Piutang ${money(rec.remain)}`;
 
       const filtered = state.txs.filter(t =>
         (curWallet === 'Semua' || t.wallet === curWallet) &&
         (curPos === 'Semua' || t.pos === curPos)
       );
-      const fIn = filtered.filter(t => t.type === 'in').reduce((s, t) => s + t.amount, 0);
-      const fOut = filtered.filter(t => t.type === 'out').reduce((s, t) => s + t.amount, 0);
+      const fIn = filtered.filter(t => t.type === 'in').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+      const fOut = filtered.filter(t => t.type === 'out').reduce((s, t) => s + (Number(t.amount) || 0), 0);
       document.getElementById('filteredBalance').textContent = money(fIn - fOut);
+      document.getElementById('filteredSub').textContent = `Masuk ${money(fIn)} • Keluar ${money(fOut)}`;
 
       document.getElementById('txList').innerHTML = filtered.length ? filtered.map(t => `
         <div class="list-item">
           <div>
             <p class="list-title">${t.title}</p>
-            <p class="list-sub">${t.date} • ${t.wallet} • ${t.pos}</p>
+            <p class="list-sub">${normalizeDate(t.date)} • ${t.wallet} • ${t.pos}</p>
           </div>
           <div style="text-align:right;">
             <div style="font-weight:700;font-size:13px;color:${t.type === 'in' ? 'var(--ok)' : 'var(--danger)'}">
@@ -925,9 +1162,68 @@
       document.getElementById('repRatio').textContent = `Pengeluaran memakai ${pct}% dari pemasukan.`;
     }
 
+    function renderReceivables() {
+      const rec = getReceivableTotals();
+      document.getElementById('recTotalAmount').textContent = money(rec.total);
+      document.getElementById('recTotalCount').textContent = `${state.receivables.length} data`;
+      document.getElementById('recSummaryLine').textContent = `Sudah dibayar: ${money(rec.paid)} • Sisa: ${money(rec.remain)}`;
+      document.getElementById('recPaidTotal').textContent = money(rec.paid);
+      document.getElementById('recRemainTotal').textContent = money(rec.remain);
+
+      document.getElementById('homeReceivableRemain').textContent = money(rec.remain);
+      document.getElementById('homeReceivablePaid').textContent = `Sudah dibayar: ${money(rec.paid)}`;
+
+      document.getElementById('repRecAll').textContent = money(rec.total);
+      document.getElementById('repRecPaid').textContent = money(rec.paid);
+      document.getElementById('repRecRemain').textContent = money(rec.remain);
+
+      const shown = state.receivables.filter(r =>
+        curRecStatus === 'all' ? true : curRecStatus === 'paid' ? r.paid : !r.paid
+      );
+      document.getElementById('recList').innerHTML = shown.length ? shown.map(r => {
+        const amt = Number(r.amount) || 0;
+        const paidAmt = r.paid ? amt : Math.min(amt, Number(r.paidAmount) || 0);
+        const rem = Math.max(0, amt - paidAmt);
+        const pct = amt > 0 ? Math.round((paidAmt / amt) * 100) : 0;
+        return `
+          <div class="list-item" style="align-items:flex-start;">
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <p class="list-title ${r.paid ? 'done-text' : ''}" style="margin:0;">${r.name}</p>
+                <span class="badge ${r.paid ? 'badge-ok' : 'badge-blue'}">${r.paid ? 'Lunas' : 'Belum Lunas'}</span>
+              </div>
+              <p class="list-sub" style="margin-top:2px;">${r.desc || 'Piutang'} • ${r.owner}${r.due ? ' • Tempo: ' + normalizeDate(r.due) : ''}</p>
+              <div style="font-size:12px;margin-top:4px;" class="money-val">
+                Total: <b>${money(amt)}</b> • Dibayar: <span style="color:var(--ok);font-weight:700;">${money(paidAmt)}</span> • Sisa: <span style="color:var(--danger);font-weight:700;">${money(rem)}</span>
+              </div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:var(--blue);"></div></div>
+              <div class="piutang-actions">
+                ${!r.paid ? `<button class="btn btn-blue btn-sm" onclick="openPayRec(${r.id})">+ Bayar / Cicil</button>` : ''}
+                <button class="btn btn-soft btn-sm" onclick="toggleRecPaid(${r.id})">${r.paid ? 'Batal Lunas' : 'Tandai Lunas'}</button>
+                <button class="btn btn-soft btn-sm" onclick="delRec(${r.id})">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="empty">Belum ada data piutang.</div>';
+
+      updateCombinedPaid();
+    }
+
     function renderBills() {
-      const sorted = [...state.bills].sort((a, b) => a.due.localeCompare(b.due));
+      const sorted = [...state.bills].sort((a, b) => normalizeDate(a.due).localeCompare(normalizeDate(b.due)));
       const unpaid = sorted.filter(b => !b.paid);
+      const paid = sorted.filter(b => b.paid);
+      const unpaidSum = unpaid.reduce((s, b) => s + (Number(b.amount) || 0), 0);
+      const paidSum = paid.reduce((s, b) => s + (Number(b.amount) || 0), 0);
+
+      document.getElementById('homePaidBills').textContent = money(paidSum);
+      document.getElementById('homePaidBillsCount').textContent = `${paid.length} tagihan lunas`;
+      document.getElementById('billPaidTotal').textContent = money(paidSum);
+      document.getElementById('billUnpaidTotal').textContent = money(unpaidSum);
+      document.getElementById('repBillPaid').textContent = money(paidSum);
+      document.getElementById('repUnpaid').textContent = money(unpaidSum);
+
       document.getElementById('homeDueBills').innerHTML = unpaid.length ? unpaid.slice(0, 3).map(b => `
         <div class="list-item">
           <div>
@@ -955,12 +1251,18 @@
         </div>
       `).join('') : '<div class="empty">Belum ada tagihan.</div>';
 
-      document.getElementById('repUnpaid').textContent = money(unpaid.reduce((s, b) => s + b.amount, 0));
+      updateCombinedPaid();
+    }
+
+    function updateCombinedPaid() {
+      const paidBills = state.bills.filter(b => b.paid).reduce((s, b) => s + (Number(b.amount) || 0), 0);
+      const rec = getReceivableTotals();
+      document.getElementById('repCombinedPaid').textContent = money(paidBills + rec.paid);
     }
 
     function renderAgenda() {
       const today = todayStr();
-      const todayItems = state.agendas.filter(a => a.date === today);
+      const todayItems = state.agendas.filter(a => normalizeDate(a.date) === today);
       document.getElementById('homeTodayAgenda').innerHTML = todayItems.length ? todayItems.map(a => `
         <div class="list-item">
           <div class="list-left">
@@ -974,15 +1276,15 @@
       `).join('') : '<div class="empty">Belum ada agenda hari ini.</div>';
 
       const shown = state.agendas.filter(a =>
-        curAgendaFilter === 'all' ? true : curAgendaFilter === 'today' ? a.date === today : !a.done
-      ).sort((a, b) => a.date.localeCompare(b.date));
+        curAgendaFilter === 'all' ? true : curAgendaFilter === 'today' ? normalizeDate(a.date) === today : !a.done
+      ).sort((a, b) => normalizeDate(a.date).localeCompare(normalizeDate(b.date)));
       document.getElementById('agendaList').innerHTML = shown.length ? shown.map(a => `
         <div class="list-item">
           <div class="list-left">
             <div class="check ${a.done ? 'done' : ''}" onclick="toggleAgenda(${a.id})">${a.done ? '✓' : ''}</div>
             <div>
               <p class="list-title ${a.done ? 'done-text' : ''}">${a.title}</p>
-              <p class="list-sub">${a.date} ${a.time || ''} • ${a.owner}</p>
+              <p class="list-sub">${normalizeDate(a.date)} ${a.time || ''} • ${a.owner}</p>
             </div>
           </div>
           <button class="btn btn-soft btn-sm" onclick="delAgenda(${a.id})">🗑️</button>
@@ -995,7 +1297,7 @@
         <div class="list-item">
           <div>
             <p class="list-title">${m.title}</p>
-            <p class="list-sub">Jadwal: ${m.date}${m.note ? ' • ' + m.note : ''}</p>
+            <p class="list-sub">Jadwal: ${normalizeDate(m.date)}${m.note ? ' • ' + m.note : ''}</p>
           </div>
           <button class="btn btn-soft btn-sm" onclick="delMaint(${m.id})">🗑️</button>
         </div>
@@ -1005,7 +1307,7 @@
         <div class="list-item" style="align-items:flex-start;">
           <div>
             <p class="list-title">${j.title}</p>
-            <p class="list-sub" style="margin-bottom:4px;">${j.date}</p>
+            <p class="list-sub" style="margin-bottom:4px;">${normalizeDate(j.date)}</p>
             <div style="font-size:13px;line-height:1.45;">${j.body}</div>
           </div>
           <button class="btn btn-soft btn-sm" onclick="delJournal(${j.id})">🗑️</button>
@@ -1026,7 +1328,9 @@
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          state = JSON.parse(reader.result); save(); closeModal('settingsModal');
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.receivables)) parsed.receivables = [];
+          state = parsed; save(); closeModal('settingsModal');
           alert('Data berhasil diimpor!');
         } catch { alert('File backup tidak valid.'); }
       };
@@ -1035,14 +1339,15 @@
     function loadSample() { state = defaultData(); save(); closeModal('settingsModal'); }
     function resetAll() {
       if (!confirm('Hapus semua data?')) return;
-      state = { txs: [], bills: [], agendas: [], maints: [], journals: [] };
+      state = { txs: [], bills: [], receivables: [], agendas: [], maints: [], journals: [] };
       save(); closeModal('settingsModal');
     }
 
     function renderAll() {
-      renderFinance(); renderBills(); renderAgenda(); renderMaintAndJournal();
+      renderFinance(); renderReceivables(); renderBills(); renderAgenda(); renderMaintAndJournal();
     }
 
+    populateBankSelects();
     updateSyncSubtitle();
     renderAll();
     if (sheetsUrl) pullFromSheets(false);
