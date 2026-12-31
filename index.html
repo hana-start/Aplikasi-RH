@@ -229,21 +229,16 @@
       background: var(--sage); border: 1px solid #C8DACB;
       border-radius: 14px; padding: 12px; margin-bottom: 14px;
     }
-    .piutang-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .piutang-actions { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
     .history-box {
-      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
-      background: var(--surface-soft); border: 1px solid var(--border);
+      margin-top: 8px; padding: 8px 10px; background: var(--surface-soft);
+      border-radius: 10px; border: 1px solid var(--border); font-size: 11px;
     }
-    .history-title { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     .history-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      padding: 4px 0; border-bottom: 1px dashed var(--border);
     }
     .history-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .hist-del {
-      border: none; background: transparent; color: var(--danger);
-      font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 5px;
-    }
   </style>
 </head>
 <body>
@@ -629,7 +624,7 @@
           <div class="field"><label>Nominal Dibayar (Rp)</label><input type="number" id="payRecAmount" required min="1" /></div>
           <div class="field"><label>Tanggal Bayar</label><input type="date" id="payRecDate" required /></div>
         </div>
-        <div class="field"><label>Catatan (Opsional)</label><input type="text" id="payRecNote" placeholder="Contoh: Transfer BCA / Tunai / Cicilan 1" /></div>
+        <div class="field"><label>Catatan (Opsional)</label><input type="text" id="payRecNote" placeholder="Contoh: Transfer BCA / Cicilan ke-1" /></div>
         <button class="btn btn-primary btn-block" type="submit">Simpan Pembayaran</button>
       </form>
     </div>
@@ -708,7 +703,7 @@
           <button class="btn btn-gold btn-sm" onclick="pushToSheets(true)">⬆️ Kirim Data HP ke Sheets</button>
         </div>
         <div class="muted" style="margin-top:8px;color:#3A5A40;">
-          Setelah URL disimpan, setiap perubahan (termasuk Piutang & riwayat pembayarannya) otomatis dikirim ke Google Sheets. Saat HP pasangan dibuka (atau tekan 🔄), data terbaru langsung ditarik.
+          Setelah URL disimpan, setiap perubahan (termasuk Piutang) otomatis dikirim ke Google Sheets. Saat HP pasangan dibuka (atau tekan 🔄), data terbaru langsung ditarik.
         </div>
       </div>
 
@@ -731,7 +726,10 @@
     const DEFAULT_SHEETS_URL = '';
 
     const BANK_GROUPS = [
-      { label: 'Tunai', items: ['Tunai'] },
+      {
+        label: 'Tunai',
+        items: ['Tunai']
+      },
       {
         label: 'Bank BUMN & Nasional',
         items: [
@@ -781,16 +779,6 @@
       return s;
     }
 
-    function normalizeHistory(hist) {
-      if (!Array.isArray(hist)) return [];
-      return hist.map(h => ({
-        id: Number(h.id) || Date.now() + Math.floor(Math.random() * 1000),
-        date: normalizeDate(h.date) || todayStr(),
-        amount: Number(h.amount) || 0,
-        note: String(h.note || '').trim()
-      })).filter(h => h.amount > 0);
-    }
-
     const CONVO_CARDS = [
       "Hal kecil apa minggu ini yang paling bikin kamu merasa dihargai?",
       "Kalau akhir pekan ini kita bebas agenda, kamu paling pengin ngapain bareng?",
@@ -820,9 +808,11 @@
         ],
         receivables: [
           {
-            id: 1, name: 'Contoh Teman', desc: 'Talangan makan bareng', amount: 300000, paidAmount: 100000,
-            due: plusDays(7), owner: 'Keluarga', paid: false,
-            history: [{ id: 101, date: d, amount: 100000, note: 'Cicilan 1 (Transfer BCA)' }]
+            id: 1, name: 'Contoh Teman', desc: 'Talangan makan bareng',
+            amount: 300000, paidAmount: 100000, due: plusDays(7), owner: 'Keluarga', paid: false,
+            history: [
+              { id: 101, date: d, amount: 100000, note: 'Cicilan pertama' }
+            ]
           }
         ],
         agendas: [
@@ -832,17 +822,21 @@
           { id: 1, title: 'Cuci AC Kamar', date: plusDays(20), note: 'Rutin 3 bulan sekali' }
         ],
         journals: [
-          { id: 1, title: 'Mulai Pakai RumahKita v4', date: d, body: 'Sudah ada riwayat pembayaran/cicilan piutang lengkap dengan tanggal dan catatan.' }
+          { id: 1, title: 'Mulai Pakai RumahKita v4', date: d, body: 'Sudah ada fitur Piutang, rekap total yang sudah dibayar, dan pilihan semua bank.' }
         ]
       };
     }
 
+    function parseHistory(h) {
+      if (Array.isArray(h)) return h;
+      if (typeof h === 'string' && h.trim()) {
+        try { const p = JSON.parse(h); return Array.isArray(p) ? p : []; } catch { return []; }
+      }
+      return [];
+    }
     let rawState = JSON.parse(localStorage.getItem(KEY) || 'null') || defaultData();
     if (!Array.isArray(rawState.receivables)) rawState.receivables = [];
-    rawState.receivables = rawState.receivables.map(r => ({
-      ...r,
-      history: normalizeHistory(r.history)
-    }));
+    rawState.receivables = rawState.receivables.map(r => ({ ...r, history: parseHistory(r.history) }));
     let state = rawState;
     let sheetsUrl = (localStorage.getItem(URL_KEY) || DEFAULT_SHEETS_URL || '').trim();
     let privacy = false;
@@ -895,19 +889,14 @@
           state = {
             txs: (data.txs || []).map(x => ({ ...x, date: normalizeDate(x.date) })),
             bills: (data.bills || []).map(x => ({ ...x, due: normalizeDate(x.due) })),
-            receivables: (data.receivables || []).map(x => {
-              const hist = normalizeHistory(x.history);
-              const amt = Number(x.amount) || 0;
-              const paidAmt = Number(x.paidAmount) || (x.paid ? amt : 0);
-              return {
-                ...x,
-                amount: amt,
-                paidAmount: paidAmt,
-                due: normalizeDate(x.due),
-                paid: x.paid === true || String(x.paid).toLowerCase() === 'true',
-                history: hist
-              };
-            }),
+            receivables: (data.receivables || []).map(x => ({
+              ...x,
+              amount: Number(x.amount) || 0,
+              paidAmount: Number(x.paidAmount) || (x.paid ? (Number(x.amount) || 0) : 0),
+              due: normalizeDate(x.due),
+              paid: x.paid === true || String(x.paid).toLowerCase() === 'true',
+              history: parseHistory(x.history)
+            })),
             agendas: (data.agendas || []).map(x => ({ ...x, date: normalizeDate(x.date) })),
             maints: (data.maints || []).map(x => ({ ...x, date: normalizeDate(x.date) })),
             journals: (data.journals || []).map(x => ({ ...x, date: normalizeDate(x.date) }))
@@ -1028,11 +1017,17 @@
     }
     function delTx(id) { state.txs = state.txs.filter(x => x.id !== id); save(); }
 
+    let openHistoryIds = {};
+    function toggleRecHistory(id) {
+      openHistoryIds[id] = !openHistoryIds[id];
+      renderReceivables();
+    }
+
     function saveRec(e) {
       e.preventDefault();
       const amount = Number(document.getElementById('recAmount').value) || 0;
       const paidAmount = Math.min(amount, Number(document.getElementById('recPaidAmount').value) || 0);
-      const history = paidAmount > 0 ? [{ id: Date.now() + 1, date: todayStr(), amount: paidAmount, note: 'Pembayaran awal' }] : [];
+      const history = paidAmount > 0 ? [{ id: Date.now(), date: todayStr(), amount: paidAmount, note: 'Pembayaran awal' }] : [];
       state.receivables.unshift({
         id: Date.now(),
         name: document.getElementById('recName').value.trim(),
@@ -1064,52 +1059,46 @@
       e.preventDefault();
       const id = Number(document.getElementById('payRecId').value);
       const add = Number(document.getElementById('payRecAmount').value) || 0;
-      const date = document.getElementById('payRecDate').value || todayStr();
-      const note = document.getElementById('payRecNote').value.trim() || 'Pembayaran / cicilan';
+      const payDate = document.getElementById('payRecDate').value || todayStr();
+      const payNote = document.getElementById('payRecNote').value.trim() || 'Cicilan';
       const r = state.receivables.find(x => x.id === id);
       if (r && add > 0) {
-        if (!Array.isArray(r.history)) r.history = [];
-        const amt = Number(r.amount) || 0;
-        const curPaid = Number(r.paidAmount) || 0;
-        const actualAdd = Math.min(Math.max(0, amt - curPaid), add);
-        if (actualAdd > 0) {
-          r.history.unshift({ id: Date.now(), date, amount: actualAdd, note });
-          r.paidAmount = Math.min(amt, curPaid + actualAdd);
-          r.paid = r.paidAmount >= amt;
-        }
+        r.history = parseHistory(r.history);
+        const remain = Math.max(0, (Number(r.amount) || 0) - (Number(r.paidAmount) || 0));
+        const actualAdd = Math.min(add, remain > 0 ? remain : add);
+        r.history.unshift({ id: Date.now(), date: payDate, amount: actualAdd, note: payNote });
+        r.paidAmount = Math.min(Number(r.amount) || 0, (Number(r.paidAmount) || 0) + actualAdd);
+        r.paid = r.paidAmount >= (Number(r.amount) || 0);
+        openHistoryIds[id] = true;
       }
       e.target.reset(); closeModal('payRecModal'); save();
     }
 
     function delRecHistory(recId, histId) {
       const r = state.receivables.find(x => x.id === recId);
-      if (!r || !Array.isArray(r.history)) return;
-      if (!confirm('Hapus catatan pembayaran ini?')) return;
-      r.history = r.history.filter(h => h.id !== histId);
-      const amt = Number(r.amount) || 0;
-      const newPaid = r.history.reduce((s, h) => s + (Number(h.amount) || 0), 0);
-      r.paidAmount = Math.min(amt, newPaid);
-      r.paid = r.paidAmount >= amt && amt > 0;
+      if (!r) return;
+      r.history = parseHistory(r.history).filter(h => h.id !== histId);
+      const sumHist = r.history.reduce((s, h) => s + (Number(h.amount) || 0), 0);
+      r.paidAmount = Math.min(Number(r.amount) || 0, sumHist);
+      r.paid = r.paidAmount >= (Number(r.amount) || 0) && (Number(r.amount) || 0) > 0;
       save();
     }
 
     function toggleRecPaid(id) {
       const r = state.receivables.find(x => x.id === id);
       if (!r) return;
-      if (!Array.isArray(r.history)) r.history = [];
-      const amt = Number(r.amount) || 0;
+      r.history = parseHistory(r.history);
       if (r.paid) {
         r.paid = false;
         r.paidAmount = 0;
         r.history = [];
       } else {
-        const curPaid = Number(r.paidAmount) || 0;
-        const rem = Math.max(0, amt - curPaid);
-        if (rem > 0) {
-          r.history.unshift({ id: Date.now(), date: todayStr(), amount: rem, note: 'Pelunasan' });
+        const remain = Math.max(0, (Number(r.amount) || 0) - (Number(r.paidAmount) || 0));
+        if (remain > 0) {
+          r.history.unshift({ id: Date.now(), date: todayStr(), amount: remain, note: 'Pelunasan' });
         }
         r.paid = true;
-        r.paidAmount = amt;
+        r.paidAmount = Number(r.amount) || 0;
       }
       save();
     }
@@ -1257,19 +1246,22 @@
         const paidAmt = r.paid ? amt : Math.min(amt, Number(r.paidAmount) || 0);
         const rem = Math.max(0, amt - paidAmt);
         const pct = amt > 0 ? Math.round((paidAmt / amt) * 100) : 0;
-        const hist = Array.isArray(r.history) ? r.history : [];
-        const histHtml = hist.length ? `
+        const hist = parseHistory(r.history).sort((a, b) => normalizeDate(b.date).localeCompare(normalizeDate(a.date)));
+        const isHistOpen = !!openHistoryIds[r.id];
+        const histHtml = isHistOpen ? `
           <div class="history-box">
-            <div class="history-title">📜 Riwayat Pembayaran (${hist.length})</div>
-            ${hist.map(h => `
+            <div style="font-weight:700;color:var(--primary);margin-bottom:4px;">📜 Riwayat Pembayaran</div>
+            ${hist.length ? hist.map(h => `
               <div class="history-row">
                 <div>
-                  <b>${money(h.amount)}</b> • <span class="muted">${normalizeDate(h.date)}</span>
-                  ${h.note ? `<div class="muted" style="font-size:11px;">${h.note}</div>` : ''}
+                  <b>${normalizeDate(h.date)}</b>${h.note ? ' • ' + h.note : ''}
                 </div>
-                <button class="hist-del" onclick="delRecHistory(${r.id}, ${h.id})" title="Hapus pembayaran">✕</button>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span style="color:var(--ok);font-weight:700;">+${money(h.amount)}</span>
+                  <button class="btn btn-soft btn-sm" style="padding:2px 6px;font-size:10px;" onclick="delRecHistory(${r.id}, ${h.id})">✕</button>
+                </div>
               </div>
-            `).join('')}
+            `).join('') : '<div class="muted" style="font-size:11px;">Belum ada riwayat pembayaran.</div>'}
           </div>
         ` : '';
         return `
@@ -1284,12 +1276,13 @@
                 Total: <b>${money(amt)}</b> • Dibayar: <span style="color:var(--ok);font-weight:700;">${money(paidAmt)}</span> • Sisa: <span style="color:var(--danger);font-weight:700;">${money(rem)}</span>
               </div>
               <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:var(--blue);"></div></div>
-              ${histHtml}
               <div class="piutang-actions">
                 ${!r.paid ? `<button class="btn btn-blue btn-sm" onclick="openPayRec(${r.id})">+ Bayar / Cicil</button>` : ''}
+                <button class="btn btn-soft btn-sm" onclick="toggleRecHistory(${r.id})">📜 Riwayat (${hist.length})</button>
                 <button class="btn btn-soft btn-sm" onclick="toggleRecPaid(${r.id})">${r.paid ? 'Batal Lunas' : 'Tandai Lunas'}</button>
                 <button class="btn btn-soft btn-sm" onclick="delRec(${r.id})">🗑️</button>
               </div>
+              ${histHtml}
             </div>
           </div>
         `;
@@ -1418,7 +1411,6 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (!Array.isArray(parsed.receivables)) parsed.receivables = [];
-          parsed.receivables = parsed.receivables.map(r => ({ ...r, history: normalizeHistory(r.history) }));
           state = parsed; save(); closeModal('settingsModal');
           alert('Data berhasil diimpor!');
         } catch { alert('File backup tidak valid.'); }
